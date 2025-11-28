@@ -28,6 +28,7 @@ func (fs *FileSaver) StartSaver(wg *sync.WaitGroup, saveChan <-chan client.Confl
 			}
 		}
 		close(errChan)
+		wg.Done()
 	}()
 }
 

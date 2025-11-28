@@ -26,6 +26,7 @@ func NewDumper(client *ConfluenceClient) *Dumper {
 func (d *Dumper) StartDumper(wg *sync.WaitGroup, fetchChan chan<- ConfluencePage, errChan chan<- error) {
 	go func() {
 		d.client.GetAllPageStream(fetchChan, errChan)
+		close(fetchChan)
 		wg.Done()
 	}()
 }

@@ -35,9 +35,7 @@ The output directory is where the dump will be saved. By default, it is saved in
 
 		// Communication channels
 		fetchChan := make(chan client.ConfluencePage)
-		defer close(fetchChan)
 		errChan := make(chan error)
-		defer close(errChan)
 
 		// Waitgroup to wait for everything to finish
 		var wg sync.WaitGroup
